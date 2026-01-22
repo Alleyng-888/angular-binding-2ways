@@ -1,0 +1,69 @@
+<mat-card class="todo-card" [ngClass]="'priority-' + todo().priority">
+  <mat-card-header class="card-header">
+    <div class="header-content">
+      <mat-icon [ngClass]="'priority-' + todo().priority" class="priority-indicator">
+        {{ getPriorityIcon(todo().priority) }}
+      </mat-icon>
+      <div class="title-section">
+        <mat-card-title>{{ todo().title }}</mat-card-title>
+        <mat-card-subtitle>{{ todo().dueDate | date: 'dd/MM/yyyy' }}</mat-card-subtitle>
+      </div>
+    </div>
+    <mat-chip [ngClass]="'chip-' + todo().priority" class="status-chip">
+      {{ getStatusLabel(todo().status) }}
+    </mat-chip>
+  </mat-card-header>
+
+  <mat-card-content class="card-content">
+    <p *ngIf="todo().description" class="description">{{ todo().description }}</p>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <mat-icon class="info-icon">flag</mat-icon>
+        <span class="info-label">Ưu tiên:</span>
+        <span class="info-value">{{ getPriorityLabel(todo().priority) }}</span>
+      </div>
+
+      <div class="info-item">
+        <mat-icon class="info-icon">schedule</mat-icon>
+        <span class="info-label">Thời gian:</span>
+        <span class="info-value">{{ todo().duration }}h</span>
+      </div>
+
+      <div class="info-item">
+        <mat-icon class="info-icon">person</mat-icon>
+        <span class="info-label">Giao cho:</span>
+        <span class="info-value">{{ todo().assignee }}</span>
+      </div>
+
+      <div class="info-item">
+        <mat-icon class="info-icon">update</mat-icon>
+        <span class="info-label">Cập nhật:</span>
+        <span class="info-value">{{ todo().updatedAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+    </div>
+
+    <div class="status-selector">
+      <mat-form-field appearance="outline" class="status-select">
+        <mat-label>Thay đổi trạng thái</mat-label>
+        <mat-select [value]="todo().status" (selectionChange)="onStatusChange($event.value)">
+          <mat-option value="todo">
+            <mat-icon>radio_button_unchecked</mat-icon> Todo
+          </mat-option>
+          <mat-option value="in-progress">
+            <mat-icon>progress_activity</mat-icon> Đang làm
+          </mat-option>
+          <mat-option value="done">
+            <mat-icon>check_circle</mat-icon> Hoàn thành
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="card-actions">
+    <button mat-icon-button color="warn" (click)="onDelete()" matTooltip="Xoá công việc">
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

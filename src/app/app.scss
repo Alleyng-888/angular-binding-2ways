@@ -1,0 +1,107 @@
+// Global styles for Material Design
+:host ::ng-deep {
+  // Remove focus overlay on form fields
+  .mat-mdc-form-field {
+    .mat-mdc-form-field-focus-overlay {
+      opacity: 0;
+    }
+  }
+
+  // Custom scrollbar styling
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+
+    &:hover {
+      background: #555;
+    }
+  }
+
+  // Global transitions
+  * {
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  // Tab styling
+  .mat-mdc-tab-list {
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .mat-mdc-tab {
+    min-width: 160px;
+
+    &.mat-mdc-tab-active {
+      .mdc-tab__text-label {
+        color: #667eea;
+      }
+    }
+  }
+
+  // Snackbar styling
+  .mdc-snackbar__surface {
+    background-color: #323232 !important;
+  }
+
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+
+  // Dialog styling
+  .mat-mdc-dialog-container {
+    border-radius: 12px !important;
+    box-shadow: 0 11px 15px -7px rgba(0, 0, 0, 0.2),
+                0 24px 38px 3px rgba(0, 0, 0, 0.14),
+                0 9px 46px 8px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  // Chip styling
+  .mdc-evolution-chip {
+    border-radius: 20px !important;
+  }
+
+  // Button ripple effect
+  .mdc-button,
+  .mdc-icon-button {
+    &:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+}
+
+// Responsive breakpoints
+@media (max-width: 768px) {
+  :host ::ng-deep {
+    .mat-mdc-tab-list {
+      overflow-x: auto;
+    }
+
+    .board {
+      grid-template-columns: 1fr !important;
+    }
+  }
+}
+
+// Print styles
+@media print {
+  :host ::ng-deep {
+    .mat-toolbar,
+    .controls,
+    .button-group {
+      display: none !important;
+    }
+
+    .board {
+      grid-template-columns: 1fr !important;
+    }
+  }
+}
+

@@ -1,0 +1,24 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <mat-icon class="progress-icon">trending_up</mat-icon>
+    <h2>Chọn Mức Tiến Độ</h2>
+  </div>
+  <p class="dialog-subtitle">Bạn muốn hoàn thành bao nhiêu phần trăm công việc này?</p>
+  <div class="progress-options">
+    <button 
+      *ngFor="let option of progressOptions"
+      (click)="selectProgress(option.value)"
+      class="progress-btn"
+      [class.selected]="option.value === data.currentProgress"
+    >
+      <div class="progress-bar">{{ option.icon }}</div>
+      <div class="progress-label">{{ option.label }}</div>
+    </button>
+  </div>
+  <div class="dialog-actions">
+    <button (click)="cancel()" class="cancel-btn">
+      <mat-icon>close</mat-icon>
+      Huỷ
+    </button>
+  </div>
+</div>

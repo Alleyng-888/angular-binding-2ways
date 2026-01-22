@@ -1,0 +1,154 @@
+<div class="board-wrapper">
+  <div class="board-header">
+    <h2>Kanban Board</h2>
+    <p class="board-subtitle">Kéo thả công việc giữa các trạng thái hoặc thay đổi bằng dropdown</p>
+  </div>
+
+  <div class="controls">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Tìm kiếm công việc</mat-label>
+      <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearch()">
+      <mat-icon matPrefix>search</mat-icon>
+      <button mat-icon-button matSuffix (click)="searchQuery = ''; onSearch()" *ngIf="searchQuery">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Lọc theo mức độ</mat-label>
+      <mat-select [(ngModel)]="priorityFilter" (selectionChange)="onFilterChange()">
+        <mat-option value="">
+          <mat-icon>check_circle</mat-icon> Tất cả
+        </mat-option>
+        <mat-option value="low">
+          <mat-icon class="icon-low">trending_down</mat-icon> Thấp
+        </mat-option>
+        <mat-option value="medium">
+          <mat-icon class="icon-medium">trending_flat</mat-icon> Trung bình
+        </mat-option>
+        <mat-option value="high">
+          <mat-icon class="icon-high">trending_up</mat-icon> Cao
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="board">
+    <!-- Todo Column -->
+    <div class="column">
+      <div class="column-header">
+        <div class="column-title">
+          <mat-icon class="column-icon">radio_button_unchecked</mat-icon>
+          <span>Todo</span>
+        </div>
+        <mat-chip class="count-chip">{{ getTodosByStatus('todo').length }}</mat-chip>
+      </div>
+      <div
+        cdkDropList
+        #todoList="cdkDropList"
+        [cdkDropListData]="getTodosByStatus('todo')"
+        [cdkDropListSortingDisabled]="false"
+        [cdkDropListConnectedTo]="[inProgressList, doneList]"
+        (cdkDropListDropped)="onDragDropped($event, 'todo')"
+        class="drop-zone"
+      >
+        <div
+          *ngFor="let todo of getTodosByStatus('todo')"
+          cdkDrag
+          class="draggable-item"
+        >
+          <app-plant-growth
+            [todo]="todo"
+            mode="full"
+            (progressChange)="onProgressChange(todo.id, $any($event))"
+            (statusChange)="onStatusChange(todo.id, $any($event))"
+            (detailClick)="onDetailTodo(todo)"
+            (deleteClick)="onDeleteTodo(todo)"
+          />
+        </div>
+        <div *ngIf="getTodosByStatus('todo').length === 0" class="empty-state">
+          <mat-icon>inbox</mat-icon>
+          <p>Chưa có công việc</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="column">
+      <div class="column-header">
+        <div class="column-title">
+          <mat-icon class="column-icon in-progress">progress_activity</mat-icon>
+          <span>Đang Làm</span>
+        </div>
+        <mat-chip class="count-chip in-progress">{{ getTodosByStatus('in-progress').length }}</mat-chip>
+      </div>
+      <div
+        cdkDropList
+        #inProgressList="cdkDropList"
+        [cdkDropListData]="getTodosByStatus('in-progress')"
+        [cdkDropListSortingDisabled]="false"
+        [cdkDropListConnectedTo]="[todoList, doneList]"
+        (cdkDropListDropped)="onDragDropped($event, 'in-progress')"
+        class="drop-zone"
+      >
+        <div
+          *ngFor="let todo of getTodosByStatus('in-progress')"
+          cdkDrag
+          class="draggable-item"
+        >
+          <app-plant-growth
+            [todo]="todo"
+            mode="full"
+            (progressChange)="onProgressChange(todo.id, $any($event))"
+            (statusChange)="onStatusChange(todo.id, $any($event))"
+            (detailClick)="onDetailTodo(todo)"
+            (deleteClick)="onDeleteTodo(todo)"
+          />
+        </div>
+        <div *ngIf="getTodosByStatus('in-progress').length === 0" class="empty-state">
+          <mat-icon>inbox</mat-icon>
+          <p>Chưa có công việc</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="column">
+      <div class="column-header">
+        <div class="column-title">
+          <mat-icon class="column-icon done">check_circle</mat-icon>
+          <span>Hoàn Thành</span>
+        </div>
+        <mat-chip class="count-chip done">{{ getTodosByStatus('done').length }}</mat-chip>
+      </div>
+      <div
+        cdkDropList
+        #doneList="cdkDropList"
+        [cdkDropListData]="getTodosByStatus('done')"
+        [cdkDropListSortingDisabled]="false"
+        [cdkDropListConnectedTo]="[todoList, inProgressList]"
+        (cdkDropListDropped)="onDragDropped($event, 'done')"
+        class="drop-zone"
+      >
+        <div
+          *ngFor="let todo of getTodosByStatus('done')"
+          cdkDrag
+          class="draggable-item"
+        >
+          <app-plant-growth
+            [todo]="todo"
+            mode="full"
+            (progressChange)="onProgressChange(todo.id, $any($event))"
+            (statusChange)="onStatusChange(todo.id, $any($event))"
+            (detailClick)="onDetailTodo(todo)"
+            (deleteClick)="onDeleteTodo(todo)"
+          />
+        </div>
+        <div *ngIf="getTodosByStatus('done').length === 0" class="empty-state">
+          <mat-icon>inbox</mat-icon>
+          <p>Chưa có công việc</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
